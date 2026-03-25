@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniThread - The Ultimate Resource Directory</title>
+    <meta name="description" content="The ultimate frontend-based curated resource directory Platform. Find tools, software, games, AI, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+    <!-- Vercel Web Analytics -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>OmniThread</span>
+            </a>
+            <div class="nav-links">
+                <button id="themeToggle" class="nav-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="randomToolBtn" class="nav-btn" title="Discover Random Tool">
+                    <i class="fa-solid fa-dice"></i> Random
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1 class="fade-in-up delay-1">Omni<span class="gradient-text">Thread</span></h1>
+            <p class="subtitle fade-in-up delay-2">Your comprehensive, high-density platform for the internet's greatest treasures.</p>
+            
+            <div class="search-and-sort fade-in-up delay-3">
+                <div class="search-container">
+                    <i class="fa-solid fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Describe a tool you need (e.g. compress pdf, edit videos)..." autocomplete="off">
+                    <div class="search-glow"></div>
+                </div>
+                
+                <div class="sort-container">
+                    <select id="sortSelect" aria-label="Sort Resources">
+                        <option value="default">Sort: Default</option>
+                        <option value="az">Sort: A-Z</option>
+                        <option value="za">Sort: Z-A</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <section class="filters-section fade-in-up delay-4">
+            <div class="categories-scroll">
+                <div class="categories" id="categoriesContainer">
+                    <!-- Categories injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="content-wrapper">
+            <div class="content-section fade-in-up delay-5">
+                <div class="section-header">
+                    <h2 id="currentCategoryTitle" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">All Treasures</h2>
+                </div>
+                
+                <div class="resources-list" id="resourcesList">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Decrypting massive database...</p>
+                    </div>
+                </div>
+                
+                <div id="loadMoreSentinel" class="loading-state" style="display: none; padding: 20px 0;">
+                    <div class="spinner" style="width: 30px; height: 30px;"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <button id="backToTop" class="floating-btn" title="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <p>Built with ❤️ as a genuine, open resource directory. Free for everyone.</p>
+    </footer>
+
+    <!-- Quick-Peek Modal -->
+    <div id="peekModal" class="peek-modal">
+        <div class="peek-content peek-rich">
+            <div class="peek-header">
+                <h3 id="peekTitle">Loading Preview...</h3>
+                <div class="peek-controls">
+                    <button class="action-btn" id="peekExternal" title="Open in New Tab"><i class="fa-solid fa-external-link-alt"></i></button>
+                    <button class="action-btn" id="closePeek"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="peek-body">
+                <div class="peek-image-wrapper">
+                    <div class="spinner" id="peekSpinner" style="position: absolute; z-index: 2;"></div>
+                    <img id="peekImage" src="" alt="Website Preview" 
+                         onload="document.getElementById('peekSpinner').style.display='none'; this.style.opacity=1;"
+                         onerror="if(this.dataset.url && !this.src.includes('thum.io')){ this.src='https://image.thum.io/get/width/1200/crop/800/' + this.dataset.url; }">
+                </div>
+                <div class="peek-meta">
+                    <span id="peekCategory" class="card-tag"></span>
+                    <p id="peekDesc"></p>
+                    <button class="nav-btn" id="peekLaunchBtn" style="justify-content:center; width: 100%; margin-top:20px; background:var(--accent-primary); color:#000; font-weight:800; font-size:1.1rem; padding: 15px;">SECURE LAUNCH</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roulette Modal -->
+    <div id="rouletteModal" class="roulette-modal">
+        <div class="roulette-content">
+            <i class="fa-solid fa-dice roulette-icon pulse-icon"></i>
+            <h2>OmniThread Roulette</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Finding the ultimate tool...</p>
+            <div id="rouletteSlot" class="roulette-slot">???</div>
+            <button id="spinBtn" class="nav-btn" style="margin-top: 20px; width: 100%; justify-content: center;">SPIN THE WHEEL</button>
+        </div>
+    </div>
+
+    <!-- Achievement Toasts -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
